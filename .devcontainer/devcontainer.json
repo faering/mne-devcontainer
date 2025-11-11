@@ -1,0 +1,27 @@
+{
+    "name": "MNE-Python Dev",
+    // Use the MNE-Python plotting Docker image from GitHub Container Registry (2D and 3D plotting support)
+    "image": "ghcr.io/mne-tools/mne-python-plot:latest",
+    // Forward Jupyter Notebook port
+    "runArgs": [
+        "-p",
+        "8888:8888"
+    ],
+    // Mount the current workspace folder to /home/mne_user/work inside the container
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/home/mne_user/work,type=bind,consistency=cached"
+    ],
+    // Set the user to use inside the container
+    "remoteUser": "mne_user",
+    // Set the default workspace folder to let VS Code open that folder on startup
+    "workspaceFolder": "/home/mne_user/work",
+    // Install additional VS Code extensions in the container for IntelliSense and Jupyter support
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    }
+}
